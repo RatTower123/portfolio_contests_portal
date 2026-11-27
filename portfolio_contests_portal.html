@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Моя школа — Портфолио, Конкурсы и Тестирование (7-Б)</title>
+<style>
+  :root {
+    --blue: #1a56db;
+    --blue-dark: #153e75;
+    --sidebar: #222e42;
+    --sidebar-hover: #2d3c56;
+    --bg: #f3f5f8;
+    --card: #ffffff;
+    --border: #dfe4ec;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --green: #059669;
+    --red: #dc2626;
+    --amber: #d97706;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+
+  /* LOGIN */
+  #login-screen { position: fixed; inset: 0; background: linear-gradient(135deg, #153e75 0%, #1a56db 100%); display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 16px; }
+  .login-box { background: #fff; border-radius: 12px; width: 100%; max-width: 420px; padding: 32px; box-shadow: 0 20px 40px rgba(0,0,0,0.25); }
+  .login-logo { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; color: var(--blue-dark); margin-bottom: 6px; }
+  .login-badge { background: var(--blue); color: #fff; padding: 3px 8px; border-radius: 6px; font-size: 13px; }
+  .login-sub { color: var(--muted); font-size: 13px; margin-bottom: 22px; }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 12px; font-weight: 600; color: #374151; margin-bottom: 5px; }
+  .field input, .field select, .field textarea { width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 14px; outline: none; background: #fff; }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(26,86,219,0.12); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 16px; border-radius: 7px; border: none; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.15s; }
+  .btn-primary { background: var(--blue); color: #fff; }
+  .btn-primary:hover { background: #1648b8; }
+  .btn-green { background: var(--green); color: #fff; }
+  .btn-green:hover { background: #047857; }
+  .btn-red { background: #fee2e2; color: var(--red); }
+  .btn-red:hover { background: #fecaca; }
+  .btn-ghost { background: #eef2f7; color: #334155; }
+  .btn-ghost:hover { background: #e2e8f0; }
+  .btn-full { width: 100%; padding: 11px; font-size: 14px; }
+  .err { color: var(--red); font-size: 12px; margin-top: 8px; display: none; }
+
+  /* HEADER */
+  header { height: 52px; background: var(--blue-dark); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; position: sticky; top: 0; z-index: 100; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; }
+  .brand-pill { background: #fff; color: var(--blue-dark); padding: 2px 7px; border-radius: 4px; font-weight: 800; font-size: 12px; }
+  .header-right { display: flex; align-items: center; gap: 12px; font-size: 12px; }
+  .sync-dot { display: inline-flex; align-items: center; gap: 5px; background: rgba(255,255,255,0.12); padding: 4px 10px; border-radius: 20px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; }
+  .user-chip { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.14); padding: 4px 10px; border-radius: 6px; }
+  .role-tag { background: #3b82f6; padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; text-transform: uppercase; }
+
+  /* LAYOUT */
+  .app-body { display: flex; flex: 1; }
+  aside { width: 235px; background: var(--sidebar); color: #cbd5e1; padding: 14px 10px; display: flex; flex-direction: column; gap: 4px; flex-shrink: 0; }
+  .nav-group { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; padding: 10px 10px 4px; font-weight: 700; }
+  .nav-btn { display: flex; align-items: center; gap: 9px; width: 100%; padding: 9px 12px; border: none; background: transparent; color: #e2e8f0; border-radius: 7px; font-size: 13px; text-align: left; cursor: pointer; }
+  .nav-btn:hover { background: var(--sidebar-hover); }
+  .nav-btn.active { background: var(--blue); color: #fff; font-weight: 600; }
+  main { flex: 1; padding: 20px; overflow-x: auto; }
+
+  /* CARDS & GRIDS */
+  .page-title { font-size: 20px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  .card-title { font-size: 15px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
+  .stat-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+  .stat-val { font-size: 24px; font-weight: 800; color: var(--blue-dark); }
+  .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* TABLES */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; }
+  th { background: #f8fafc; font-weight: 600; color: #475569; font-size: 12px; }
+  tr:hover td { background: #f9fafb; }
+
+  /* BADGES & ITEMS */
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+  .b-blue { background: #dbeafe; color: #1e40af; }
+  .b-green { background: #d1fae5; color: #065f46; }
+  .b-amber { background: #fef3c7; color: #92400e; }
+  .b-red { background: #fee2e2; color: #991b1b; }
+  .award-item { border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; background: #fafbfc; }
+  .hidden { display: none !important; }
+
+  /* MODAL */
+  .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.55); display: flex; align-items: center; justify-content: center; z-index: 500; padding: 16px; }
+  .modal { background: #fff; border-radius: 12px; width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; padding: 22px; }
+  .quiz-q { border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 12px; background: #f8fafc; }
+  .quiz-opt { display: flex; align-items: center; gap: 8px; padding: 6px 8px; margin-top: 4px; border-radius: 6px; cursor: pointer; }
+  .quiz-opt:hover { background: #e2e8f0; }
+
+  @media (max-width: 768px) {
+    .app-body { flex-direction: column; }
+    aside { width: 100%; flex-direction: row; overflow-x: auto; padding: 8px; }
+    .nav-group { display: none; }
+    .nav-btn { white-space: nowrap; width: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ЭКРАН ВХОДА -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-logo"><span class="login-badge">моя школа</span> Портфолио и Конкурсы</div>
+    <div class="login-sub">МАОУ «СОШ №2» • 7-Б класс • Личный кабинет</div>
+    <div class="field">
+      <label>Логин пользователя</label>
+      <input type="text" id="login-user" placeholder="Например: zykov_admin">
+    </div>
+    <div class="field">
+      <label>Пароль</label>
+      <input type="password" id="login-pass" placeholder="Введите пароль">
+    </div>
+    <button class="btn btn-primary btn-full" id="btn-login">Войти в систему</button>
+    <div class="err" id="login-err">Неверный логин или пароль. Проверьте раскладку клавиатуры.</div>
+  </div>
+</div>
+
+<!-- ШАПКА -->
+<header id="app-header" class="hidden">
+  <div class="brand">
+    <span class="brand-pill">моя школа</span>
+    <span>Центр достижений, конкурсов и тестов • 7-Б</span>
+  </div>
+  <div class="header-right">
+    <div class="sync-dot"><span class="dot" id="sync-dot"></span><span id="sync-text">Firebase: Онлайн</span></div>
+    <div class="user-chip">
+      <span id="hdr-name">Зыков Р.В.</span>
+      <span class="role-tag" id="hdr-role">АДМИН</span>
+    </div>
+    <button class="btn btn-ghost" style="padding:4px 10px;font-size:12px;" id="btn-logout">Выйти</button>
+  </div>
+</header>
+
+<!-- ОСНОВНОЙ ИНТЕРФЕЙС -->
+<div class="app-body hidden" id="app-body">
+  <aside>
+    <div class="nav-group">Кабинет</div>
+    <button class="nav-btn active" data-tab="dash">🏠 Главная и уведомления</button>
+    <button class="nav-btn" data-tab="awards">🏆 Грамоты и достижения</button>
+    <button class="nav-btn" data-tab="contests">📣 Вызовы на конкурсы</button>
+    <button class="nav-btn" data-tab="calls">📹 Онлайн-созвоны</button>
+    <button class="nav-btn" data-tab="tests">📝 Тесты и олимпиады</button>
+    <div class="nav-group admin-only">Администрирование</div>
+    <button class="nav-btn admin-only" data-tab="users">🔐 Логины, пароли и доступ</button>
+  </aside>
+
+  <main>
+    <!-- 1. ГЛАВНАЯ -->
+    <section id="tab-dash" class="tab-sec">
+      <div class="page-title">
+        <span>Добро пожаловать, <span id="dash-greeting"></span>!</span>
+        <span class="badge b-blue">МАОУ «СОШ №2» • 7-Б класс</span>
+      </div>
+      <div class="grid-4">
+        <div class="stat-card"><div class="stat-val" id="st-awards">0</div><div class="stat-lbl">Грамот и наград в базе</div></div>
+        <div class="stat-card"><div class="stat-val" id="st-contests">0</div><div class="stat-lbl">Активных вызовов на конкурсы</div></div>
+        <div class="stat-card"><div class="stat-val" id="st-calls">0</div><div class="stat-lbl">Запланированных созвонов</div></div>
+        <div class="stat-card"><div class="stat-val" id="st-tests">0</div><div class="stat-lbl">Доступных тестов</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">📣 Ваши вызовы на конкурсы и мероприятия</div>
+          <div id="dash-my-contests"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">📹 Ближайшие онлайн-созвоны</div>
+          <div id="dash-my-calls"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ГРАМОТЫ И ПОРТФОЛИО -->
+    <section id="tab-awards" class="tab-sec hidden">
+      <div class="page-title">
+        <span>🏆 Грамоты, дипломы и достижения</span>
+      </div>
+      <div class="card admin-only" id="award-form-card">
+        <div class="card-title">➕ Добавить грамоту / достижение пользователю</div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Кому выдать (ученик / сотрудник)</label>
+            <select id="aw-user"></select>
+          </div>
+          <div class="field">
+            <label>Тип документа</label>
+            <select id="aw-type">
+              <option value="Грамота">Грамота</option>
+              <option value="Диплом победителя">Диплом победителя</option>
+              <option value="Сертификат участника">Сертификат участника</option>
+              <option value="Благодарственное письмо">Благодарственное письмо</option>
+              <option value="Похвальный лист">Похвальный лист</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Название конкурса / достижения</label>
+            <input type="text" id="aw-title" placeholder="Например: Олимпиада по информатике (1 место)">
+          </div>
+          <div class="field">
+            <label>Уровень и дата</label>
+            <input type="text" id="aw-meta" placeholder="Школьный / Городской • 27.11.2026">
+          </div>
+        </div>
+        <div class="field">
+          <label>Ссылка на скан грамоты (Яндекс.Диск / Google Диск) или номер приказа (необязательно)</label>
+          <input type="text" id="aw-link" placeholder="https://... или Приказ №42">
+        </div>
+        <button class="btn btn-primary" id="btn-add-award">Сохранить в портфолио</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Список наград</span>
+          <select id="aw-filter" style="padding:5px 10px;border-radius:6px;border:1px solid #cbd5e1;font-size:12px;">
+            <option value="ALL">Все пользователи</option>
+          </select>
+        </div>
+        <div id="awards-list"></div>
+      </div>
+    </section>
+
+    <!-- 3. ВЫЗОВЫ НА КОНКУРСЫ -->
+    <section id="tab-contests" class="tab-sec hidden">
+      <div class="page-title"><span>📣 Вызов пользователей на конкурсы и олимпиады</span></div>
+      <div class="card admin-only">
+        <div class="card-title">➕ Направить официальный вызов на конкурс</div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Кого вызвать</label>
+            <select id="ct-user"></select>
+          </div>
+          <div class="field">
+            <label>Название конкурса / мероприятия</label>
+            <input type="text" id="ct-title" placeholder="Например: Всероссийский конкурс «Большая перемена»">
+          </div>
+          <div class="field">
+            <label>Дата и время проведения</label>
+            <input type="text" id="ct-date" placeholder="02.12.2026 в 14:00, каб. 204">
+          </div>
+          <div class="field">
+            <label>Комментарий / что подготовить</label>
+            <input type="text" id="ct-note" placeholder="Взять паспорт/свидетельство и черную ручку">
+          </div>
+        </div>
+        <button class="btn btn-primary" id="btn-add-contest">Отправить вызов</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Реестр вызовов на конкурсы</div>
+        <div id="contests-list"></div>
+      </div>
+    </section>
+
+    <!-- 4. ОНЛАЙН-СОЗВОНЫ -->
+    <section id="tab-calls" class="tab-sec hidden">
+      <div class="page-title"><span>📹 Онлайн-созвоны и видеовстречи</span></div>
+      <div class="card admin-only">
+        <div class="card-title">➕ Создать видеовстречу / созвон</div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Тема созвона</label>
+            <input type="text" id="cl-title" placeholder="Планерка актива 7-Б / Подготовка к конкурсу">
+          </div>
+          <div class="field">
+            <label>Дата и время</label>
+            <input type="text" id="cl-time" placeholder="Сегодня в 18:30">
+          </div>
+          <div class="field">
+            <label>Для кого (доступ)</label>
+            <select id="cl-target"></select>
+          </div>
+          <div class="field">
+            <label>Платформа (бесплатно без регистрации)</label>
+            <select id="cl-platform">
+              <option value="jitsi">Авто-комната Jitsi Meet (в 1 клик)</option>
+              <option value="custom">Своя ссылка (Сферум / Яндекс Телемост / VK)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field hidden" id="cl-custom-wrap">
+          <label>Вставьте ссылку на созвон</label>
+          <input type="text" id="cl-custom-url" placeholder="https://telemost.yandex.ru/j/...">
+        </div>
+        <button class="btn btn-green" id="btn-add-call">Создать и разослать приглашение</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Активные комнаты для созвона</div>
+        <div id="calls-list"></div>
+      </div>
+    </section>
+
+    <!-- 5. ТЕСТЫ И ОЛИМПИАДЫ -->
+    <section id="tab-tests" class="tab-sec hidden">
+      <div class="page-title"><span>📝 Тесты, викторины и отборы</span></div>
+
+      <div class="card admin-only">
+        <div class="card-title">➕ Конструктор нового теста</div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Название теста</label>
+            <input type="text" id="ts-title" placeholder="Отборочный тест по истории / ПДД">
+          </div>
+          <div class="field">
+            <label>Кому открыть доступ к тесту</label>
+            <select id="ts-access"></select>
+          </div>
+        </div>
+        <div id="ts-questions-builder"></div>
+        <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;">
+          <button class="btn btn-ghost" id="btn-add-q">+ Добавить вопрос</button>
+          <button class="btn btn-primary" id="btn-save-test">Опубликовать тест</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Доступные тесты</div>
+        <div id="tests-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📊 Журнал результатов прохождения тестов</div>
+        <table>
+          <thead><tr><th>Пользователь</th><th>Тест</th><th>Результат</th><th>Дата</th></tr></thead>
+          <tbody id="test-results-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. УПРАВЛЕНИЕ ПОЛЬЗОВАТЕЛЯМИ И ДОСТУПОМ -->
+    <section id="tab-users" class="tab-sec hidden admin-only">
+      <div class="page-title"><span>🔐 Управление логинами, паролями и правами доступа</span></div>
+      <div class="card">
+        <div class="card-title">➕ Создать учетную запись (логин и пароль)</div>
+        <div class="grid-2">
+          <div class="field">
+            <label>ФИО пользователя</label>
+            <input type="text" id="u-name" placeholder="Иванов Иван Иванович">
+          </div>
+          <div class="field">
+            <label>Роль и права доступа</label>
+            <select id="u-role">
+              <option value="student">Ученик (просмотр грамот, вызовы, созвоны, тесты)</option>
+              <option value="staff">Помощник / Сотрудник (может выдавать грамоты и звать на конкурсы)</option>
+              <option value="admin">Администратор (полный доступ ко всему)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Логин для входа</label>
+            <input type="text" id="u-login" placeholder="ivanov7b">
+          </div>
+          <div class="field">
+            <label>Пароль</label>
+            <input type="text" id="u-pass" placeholder="Придумайте пароль">
+          </div>
+        </div>
+        <button class="btn btn-primary" id="btn-add-user">Создать пользователя</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Список аккаунтов и настройка прав</div>
+        <table>
+          <thead><tr><th>ФИО</th><th>Логин</th><th>Пароль</th><th>Уровень доступа</th><th>Действие</th></tr></thead>
+          <tbody id="users-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО ПРОХОЖДЕНИЯ ТЕСТА -->
+<div id="quiz-modal" class="modal-bg hidden">
+  <div class="modal">
+    <div class="card-title">
+      <span id="qm-title">Тест</span>
+      <button class="btn btn-ghost" style="padding:4px 10px;" id="qm-close">✕</button>
+    </div>
+    <div id="qm-body"></div>
+    <button class="btn btn-primary btn-full" style="margin-top:12px;" id="qm-submit">Завершить и отправить результат</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  const DB_URL = "https://myschool-871fe-default-rtdb.firebaseio.com/portfolio_portal.json";
+
+  const DEFAULT_USERS = [
+    { id: "u1", name: "Зыков Ратибор Вячеславович", login: "zykov_admin", pass: "7B2026", role: "admin" },
+    { id: "u2", name: "Моторина Анастасия Олеговна", login: "motorina", pass: "12345", role: "staff" },
+    { id: "u3", name: "Рябов Иван Сергеевич", login: "ryabov", pass: "12345", role: "staff" },
+    { id: "u4", name: "Бастраков Никита Максимович", login: "bastrakov", pass: "7b01", role: "student" },
+    { id: "u5", name: "Булашевская Анастасия", login: "bulashevskaya", pass: "7b02", role: "student" },
+    { id: "u6", name: "Глиюн Полина", login: "gliyun", pass: "7b03", role: "student" },
+    { id: "u7", name: "Заморникова Мария", login: "zamornikova", pass: "7b04", role: "student" },
+    { id: "u8", name: "Корнильев Дмитрий", login: "korniliev", pass: "7b05", role: "student" },
+    { id: "u9", name: "Лягоцкая Таисия", login: "lyagotskaya", pass: "7b06", role: "student" },
+    { id: "u10", name: "Митюков Сергей", login: "mityukov", pass: "7b07", role: "student" },
+    { id: "u11", name: "Сыпко Анастасия", login: "sypko", pass: "7b08", role: "student" },
+    { id: "u12", name: "Худобородова Елизавета", login: "khudoborodova", pass: "7b09", role: "student" },
+    { id: "u13", name: "Шевчук Илья", login: "shevchuk", pass: "7b10", role: "student" },
+    { id: "u14", name: "Шлегель Екатерина Александровна", login: "shlegel", pass: "7b11", role: "student" }
+  ];
+
+  let state = {
+    users: DEFAULT_USERS,
+    awards: [
+      { id: "a1", userId: "u1", type: "Грамота", title: "За активную работу старосты 7-Б класса", meta: "МАОУ «СОШ №2» • 25.11.2026", link: "Приказ №18", by: "Швецова М.Г." }
+    ],
+    contests: [
+      { id: "c1", userId: "ALL", title: "Школьный этап олимпиады по информатике", date: "01.12.2026 в 13:30, каб. 305", note: "Обязательная явка приглашённых", status: "Приглашён" }
+    ],
+    calls: [
+      { id: "cl1", title: "Онлайн-созвон актива 7-Б класса", time: "Пятница в 19:00", target: "ALL", url: "https://meet.jit.si/Myschool7B_Sosh2_Room1" }
+    ],
+    tests: [
+      {
+        id: "t1",
+        title: "Пробный тест: Правила безопасности и устав школы",
+        access: "ALL",
+        questions: [
+          { q: "Во сколько начинается первый урок в первую смену?", opts: ["08:00", "08:30", "09:00"], ans: 0 },
+          { q: "Кто является классным руководителем 7-Б класса?", opts: ["Швецова М.Г.", "Моторина А.О.", "Иванова И.И."], ans: 0 }
+        ]
+      }
+    ],
+    results: []
+  };
+
+  let currentUser = null;
+  let draftQuestions = [];
+  let activeQuiz = null;
+
+  function loadLocal() {
+    try {
+      const saved = localStorage.getItem("ms_portfolio_v1");
+      if (saved) state = Object.assign(state, JSON.parse(saved));
+    } catch(e) {}
+  }
+
+  function saveState() {
+    try { localStorage.setItem("ms_portfolio_v1", JSON.stringify(state)); } catch(e) {}
+    fetch(DB_URL, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(state)
+    }).then(() => {
+      document.getElementById("sync-dot").style.background = "#10b981";
+      document.getElementById("sync-text").textContent = "Firebase: Синхронизировано";
+    }).catch(() => {
+      document.getElementById("sync-dot").style.background = "#f59e0b";
+      document.getElementById("sync-text").textContent = "Локальный режим";
+    });
+  }
+
+  function syncFromCloud() {
+    fetch(DB_URL).then(r => r.json()).then(data => {
+      if (data && data.users) {
+        state = Object.assign(state, data);
+        try { localStorage.setItem("ms_portfolio_v1", JSON.stringify(state)); } catch(e) {}
+        if (currentUser) renderAll();
+      } else {
+        saveState();
+      }
+    }).catch(() => {});
+  }
+
+  function getUserName(id) {
+    if (id === "ALL") return "Весь 7-Б класс (Все)";
+    const u = state.users.find(x => x.id === id);
+    return u ? u.name : "Пользователь";
+  }
+
+  function canManage() {
+    return currentUser && (currentUser.role === "admin" || currentUser.role === "staff");
+  }
+
+  // LOGIN
+  document.getElementById("btn-login").addEventListener("click", () => {
+    const l = document.getElementById("login-user").value.trim();
+    const p = document.getElementById("login-pass").value.trim();
+    const found = state.users.find(u => u.login === l && u.pass === p);
+    if (!found) {
+      document.getElementById("login-err").style.display = "block";
+      return;
+    }
+    currentUser = found;
+    document.getElementById("login-err").style.display = "none";
+    document.getElementById("login-screen").classList.add("hidden");
+    document.getElementById("app-header").classList.remove("hidden");
+    document.getElementById("app-body").classList.remove("hidden");
+    renderAll();
+  });
+
+  document.getElementById("btn-logout").addEventListener("click", () => {
+    currentUser = null;
+    document.getElementById("app-header").classList.add("hidden");
+    document.getElementById("app-body").classList.add("hidden");
+    document.getElementById("login-screen").classList.remove("hidden");
+  });
+
+  // TABS
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const t = btn.getAttribute("data-tab");
+      document.querySelectorAll(".tab-sec").forEach(s => s.classList.add("hidden"));
+      document.getElementById("tab-" + t).classList.remove("hidden");
+    });
+  });
+
+  // POPULATE SELECTS
+  function fillSelects() {
+    const userOpts = state.users.map(u => `<option value="${u.id}">${u.name}</option>`).join("");
+    const allPlusUsers = `<option value="ALL">Весь 7-Б класс (Все пользователи)</option>` + userOpts;
+    document.getElementById("aw-user").innerHTML = userOpts;
+    document.getElementById("aw-filter").innerHTML = `<option value="ALL">Все пользователи</option>` + userOpts;
+    document.getElementById("ct-user").innerHTML = allPlusUsers;
+    document.getElementById("cl-target").innerHTML = allPlusUsers;
+    document.getElementById("ts-access").innerHTML = allPlusUsers;
+  }
+
+  // AWARDS
+  document.getElementById("btn-add-award").addEventListener("click", () => {
+    const title = document.getElementById("aw-title").value.trim();
+    if (!title) return alert("Введите название грамоты или достижения!");
+    state.awards.unshift({
+      id: "a" + Date.now(),
+      userId: document.getElementById("aw-user").value,
+      type: document.getElementById("aw-type").value,
+      title: title,
+      meta: document.getElementById("aw-meta").value.trim() || "27.11.2026",
+      link: document.getElementById("aw-link").value.trim(),
+      by: currentUser.name
+    });
+    document.getElementById("aw-title").value = "";
+    document.getElementById("aw-meta").value = "";
+    document.getElementById("aw-link").value = "";
+    saveState(); renderAll();
+  });
+
+  document.getElementById("aw-filter").addEventListener("change", renderAwards);
+
+  function renderAwards() {
+    const flt = document.getElementById("aw-filter").value;
+    const list = state.awards.filter(a => flt === "ALL" || a.userId === flt);
+    const el = document.getElementById("awards-list");
+    if (!list.length) { el.innerHTML = "<p style='color:#6b7280;font-size:13px;'>Грамот пока нет.</p>"; return; }
+    el.innerHTML = list.map(a => `
+      <div class="award-item">
+        <div>
+          <span class="badge b-green">${a.type}</span>
+          <strong style="margin-left:6px;">${getUserName(a.userId)}</strong>
+          <div style="font-size:14px;font-weight:600;margin-top:4px;">${a.title}</div>
+          <div style="font-size:12px;color:#6b7280;margin-top:2px;">${a.meta} • Выдал: ${a.by} ${a.link ? `• 📎 ${a.link}` : ""}</div>
+        </div>
+        ${canManage() ? `<button class="btn btn-red" style="padding:4px 8px;font-size:11px;" onclick="delItem('awards','${a.id}')">Удалить</button>` : ""}
+      </div>
+    `).join("");
+  }
+
+  // CONTESTS
+  document.getElementById("btn-add-contest").addEventListener("click", () => {
+    const title = document.getElementById("ct-title").value.trim();
+    if (!title) return alert("Укажите название конкурса!");
+    state.contests.unshift({
+      id: "c" + Date.now(),
+      userId: document.getElementById("ct-user").value,
+      title: title,
+      date: document.getElementById("ct-date").value.trim() || "Дата уточняется",
+      note: document.getElementById("ct-note").value.trim(),
+      status: "Приглашён"
+    });
+    document.getElementById("ct-title").value = "";
+    document.getElementById("ct-date").value = "";
+    document.getElementById("ct-note").value = "";
+    saveState(); renderAll();
+  });
+
+  function renderContests() {
+    const el = document.getElementById("contests-list");
+    if (!state.contests.length) { el.innerHTML = "<p style='color:#6b7280;font-size:13px;'>Активных вызовов нет.</p>"; return; }
+    el.innerHTML = state.contests.map(c => `
+      <div class="award-item">
+        <div>
+          <span class="badge b-amber">Вызов на конкурс</span>
+          <strong style="margin-left:6px;">Кому: ${getUserName(c.userId)}</strong>
+          <div style="font-size:14px;font-weight:700;margin-top:4px;">${c.title}</div>
+          <div style="font-size:12px;color:#374151;margin-top:2px;">📅 ${c.date} ${c.note ? `• ℹ️ ${c.note}` : ""}</div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          ${(c.userId === currentUser.id || c.userId === "ALL") ? `<button class="btn btn-green" style="padding:5px 10px;font-size:12px;" onclick="confirmContest('${c.id}')">✓ Подтвердить участие</button>` : ""}
+          ${canManage() ? `<button class="btn btn-red" style="padding:5px 8px;font-size:11px;" onclick="delItem('contests','${c.id}')">✕</button>` : ""}
+        </div>
+      </div>
+    `).join("");
+  }
+
+  window.confirmContest = function(id) {
+    const item = state.contests.find(x => x.id === id);
+    if (item) { item.note = (item.note ? item.note + " | " : "") + "Подтвердил: " + currentUser.name; saveState(); renderAll(); }
+  };
+
+  // CALLS
+  document.getElementById("cl-platform").addEventListener("change", (e) => {
+    document.getElementById("cl-custom-wrap").classList.toggle("hidden", e.target.value !== "custom");
+  });
+
+  document.getElementById("btn-add-call").addEventListener("click", () => {
+    const title = document.getElementById("cl-title").value.trim();
+    if (!title) return alert("Введите тему созвона!");
+    const plat = document.getElementById("cl-platform").value;
+    const url = plat === "jitsi"
+      ? "https://meet.jit.si/Myschool7B_" + Math.random().toString(36).substring(2, 8)
+      : (document.getElementById("cl-custom-url").value.trim() || "https://telemost.yandex.ru");
+    state.calls.unshift({
+      id: "cl" + Date.now(),
+      title: title,
+      time: document.getElementById("cl-time").value.trim() || "Сейчас",
+      target: document.getElementById("cl-target").value,
+      url: url
+    });
+    document.getElementById("cl-title").value = "";
+    saveState(); renderAll();
+  });
+
+  function renderCalls() {
+    const visible = state.calls.filter(c => canManage() || c.target === "ALL" || c.target === currentUser.id);
+    const el = document.getElementById("calls-list");
+    if (!visible.length) { el.innerHTML = "<p style='color:#6b7280;font-size:13px;'>Запланированных созвонов нет.</p>"; return; }
+    el.innerHTML = visible.map(c => `
+      <div class="award-item">
+        <div>
+          <span class="badge b-blue">Видеовстреча</span>
+          <strong style="margin-left:6px;">${c.title}</strong>
+          <div style="font-size:12px;color:#6b7280;margin-top:4px;">🕒 ${c.time} • Доступ: ${getUserName(c.target)}</div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <a href="${c.url}" target="_blank" class="btn btn-green" style="text-decoration:none;">📹 Подключиться</a>
+          ${canManage() ? `<button class="btn btn-red" style="padding:5px 8px;font-size:11px;" onclick="delItem('calls','${c.id}')">✕</button>` : ""}
+        </div>
+      </div>
+    `).join("");
+  }
+
+  // TESTS BUILDER
+  function renderBuilder() {
+    const el = document.getElementById("ts-questions-builder");
+    el.innerHTML = draftQuestions.map((q, idx) => `
+      <div class="quiz-q">
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+          <strong>Вопрос №${idx+1}</strong>
+          <button class="btn btn-red" style="padding:2px 8px;font-size:11px;" onclick="removeDraftQ(${idx})">Удалить</button>
+        </div>
+        <input type="text" placeholder="Текст вопроса" value="${q.q}" oninput="draftQuestions[${idx}].q=this.value" style="width:100%;padding:7px;margin-bottom:6px;border:1px solid #cbd5e1;border-radius:6px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
+          <input type="text" placeholder="Вариант 1" value="${q.opts[0]}" oninput="draftQuestions[${idx}].opts[0]=this.value" style="padding:6px;border:1px solid #cbd5e1;border-radius:6px;">
+          <input type="text" placeholder="Вариант 2" value="${q.opts[1]}" oninput="draftQuestions[${idx}].opts[1]=this.value" style="padding:6px;border:1px solid #cbd5e1;border-radius:6px;">
+          <input type="text" placeholder="Вариант 3" value="${q.opts[2]}" oninput="draftQuestions[${idx}].opts[2]=this.value" style="padding:6px;border:1px solid #cbd5e1;border-radius:6px;">
+        </div>
+        <div style="margin-top:6px;font-size:12px;">
+          Правильный ответ:
+          <select onchange="draftQuestions[${idx}].ans=Number(this.value)" style="padding:3px 6px;border-radius:4px;">
+            <option value="0" ${q.ans===0?'selected':''}>Вариант 1</option>
+            <option value="1" ${q.ans===1?'selected':''}>Вариант 2</option>
+            <option value="2" ${q.ans===2?'selected':''}>Вариант 3</option>
+          </select>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  document.getElementById("btn-add-q").addEventListener("click", () => {
+    draftQuestions.push({ q: "", opts: ["", "", ""], ans: 0 });
+    renderBuilder();
+  });
+
+  window.removeDraftQ = function(idx) {
+    draftQuestions.splice(idx, 1);
+    renderBuilder();
+  };
+
+  document.getElementById("btn-save-test").addEventListener("click", () => {
+    const title = document.getElementById("ts-title").value.trim();
+    if (!title || !draftQuestions.length) return alert("Введите название теста и добавьте хотя бы 1 вопрос!");
+    state.tests.unshift({
+      id: "t" + Date.now(),
+      title: title,
+      access: document.getElementById("ts-access").value,
+      questions: JSON.parse(JSON.stringify(draftQuestions))
+    });
+    document.getElementById("ts-title").value = "";
+    draftQuestions = [];
+    renderBuilder();
+    saveState(); renderAll();
+  });
+
+  function renderTests() {
+    const visible = state.tests.filter(t => canManage() || t.access === "ALL" || t.access === currentUser.id);
+    const el = document.getElementById("tests-list");
+    if (!visible.length) { el.innerHTML = "<p style='color:#6b7280;font-size:13px;'>Для вас пока нет доступных тестов.</p>"; }
+    else {
+      el.innerHTML = visible.map(t => `
+        <div class="award-item">
+          <div>
+            <span class="badge b-blue">Вопросов: ${t.questions.length}</span>
+            <strong style="margin-left:6px;">${t.title}</strong>
+            <div style="font-size:12px;color:#6b7280;margin-top:3px;">Доступ: ${getUserName(t.access)}</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-primary" onclick="openQuiz('${t.id}')">▶ Пройти тест</button>
+            ${canManage() ? `<button class="btn btn-red" style="padding:5px 8px;font-size:11px;" onclick="delItem('tests','${t.id}')">✕</button>` : ""}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("test-results-body").innerHTML = state.results.map(r => `
+      <tr>
+        <td><strong>${r.userName}</strong></td>
+        <td>${r.testTitle}</td>
+        <td><span class="badge b-green">${r.score} из ${r.total}</span></td>
+        <td>${r.date}</td>
+      </tr>
+    `).join("") || "<tr><td colspan='4' style='color:#6b7280;'>Результатов пока нет</td></tr>";
+  }
+
+  window.openQuiz = function(id) {
+    activeQuiz = state.tests.find(t => t.id === id);
+    if (!activeQuiz) return;
+    document.getElementById("qm-title").textContent = activeQuiz.title;
+    document.getElementById("qm-body").innerHTML = activeQuiz.questions.map((q, qi) => `
+      <div class="quiz-q">
+        <div style="font-weight:600;margin-bottom:6px;">${qi+1}. ${q.q}</div>
+        ${q.opts.map((opt, oi) => `
+          <label class="quiz-opt">
+            <input type="radio" name="q_${qi}" value="${oi}"> <span>${opt}</span>
+          </label>
+        `).join("")}
+      </div>
+    `).join("");
+    document.getElementById("quiz-modal").classList.remove("hidden");
+  };
+
+  document.getElementById("qm-close").addEventListener("click", () => {
+    document.getElementById("quiz-modal").classList.add("hidden");
+  });
+
+  document.getElementById("qm-submit").addEventListener("click", () => {
+    if (!activeQuiz) return;
+    let score = 0;
+    activeQuiz.questions.forEach((q, qi) => {
+      const checked = document.querySelector(`input[name="q_${qi}"]:checked`);
+      if (checked && Number(checked.value) === q.ans) score++;
+    });
+    state.results.unshift({
+      userName: currentUser.name,
+      testTitle: activeQuiz.title,
+      score: score,
+      total: activeQuiz.questions.length,
+      date: new Date().toLocaleString("ru-RU")
+    });
+    document.getElementById("quiz-modal").classList.add("hidden");
+    alert(`Тест завершён! Ваш результат: ${score} из ${activeQuiz.questions.length}`);
+    saveState(); renderAll();
+  });
+
+  // USERS & ACCESS
+  document.getElementById("btn-add-user").addEventListener("click", () => {
+    const name = document.getElementById("u-name").value.trim();
+    const login = document.getElementById("u-login").value.trim();
+    const pass = document.getElementById("u-pass").value.trim();
+    const role = document.getElementById("u-role").value;
+    if (!name || !login || !pass) return alert("Заполните ФИО, логин и пароль!");
+    if (state.users.some(u => u.login === login)) return alert("Такой логин уже занят!");
+    state.users.push({ id: "u" + Date.now(), name, login, pass, role });
+    document.getElementById("u-name").value = "";
+    document.getElementById("u-login").value = "";
+    document.getElementById("u-pass").value = "";
+    saveState(); renderAll();
+  });
+
+  window.changeRole = function(id, newRole) {
+    const u = state.users.find(x => x.id === id);
+    if (u) { u.role = newRole; saveState(); renderAll(); }
+  };
+
+  window.delUser = function(id) {
+    if (id === currentUser.id) return alert("Нельзя удалить свой собственный аккаунт!");
+    state.users = state.users.filter(x => x.id !== id);
+    saveState(); renderAll();
+  };
+
+  window.delItem = function(col, id) {
+    state[col] = state[col].filter(x => x.id !== id);
+    saveState(); renderAll();
+  };
+
+  function renderUsers() {
+    document.getElementById("users-tbody").innerHTML = state.users.map(u => `
+      <tr>
+        <td><strong>${u.name}</strong></td>
+        <td><code>${u.login}</code></td>
+        <td><code>${u.pass}</code></td>
+        <td>
+          <select onchange="changeRole('${u.id}', this.value)" style="padding:4px 8px;border-radius:6px;border:1px solid #cbd5e1;font-size:12px;">
+            <option value="student" ${u.role==='student'?'selected':''}>Ученик</option>
+            <option value="staff" ${u.role==='staff'?'selected':''}>Помощник / Сотрудник</option>
+            <option value="admin" ${u.role==='admin'?'selected':''}>Администратор</option>
+          </select>
+        </td>
+        <td>${u.id !== currentUser.id ? `<button class="btn btn-red" style="padding:4px 8px;font-size:11px;" onclick="delUser('${u.id}')">Удалить</button>` : "<span style='color:#6b7280;font-size:12px;'>Вы</span>"}</td>
+      </tr>
+    `).join("");
+  }
+
+  function renderDashboard() {
+    document.getElementById("st-awards").textContent = state.awards.length;
+    document.getElementById("st-contests").textContent = state.contests.length;
+    document.getElementById("st-calls").textContent = state.calls.length;
+    document.getElementById("st-tests").textContent = state.tests.length;
+
+    const myC = state.contests.filter(c => c.userId === "ALL" || c.userId === currentUser.id);
+    document.getElementById("dash-my-contests").innerHTML = myC.length
+      ? myC.map(c => `<div style="padding:8px 0;border-bottom:1px solid #eef2f7;"><strong>${c.title}</strong><div style="font-size:12px;color:#6b7280;">${c.date}</div></div>`).join("")
+      : "<p style='color:#6b7280;font-size:13px;'>Новых вызовов нет.</p>";
+
+    const myCl = state.calls.filter(c => c.target === "ALL" || c.target === currentUser.id);
+    document.getElementById("dash-my-calls").innerHTML = myCl.length
+      ? myCl.map(c => `<div style="padding:8px 0;border-bottom:1px solid #eef2f7;display:flex;justify-content:space-between;align-items:center;"><div><strong>${c.title}</strong><div style="font-size:12px;color:#6b7280;">${c.time}</div></div><a href="${c.url}" target="_blank" class="btn btn-green" style="text-decoration:none;padding:5px 10px;">Войти</a></div>`).join("")
+      : "<p style='color:#6b7280;font-size:13px;'>Активных созвонов нет.</p>";
+  }
+
+  function renderAll() {
+    document.getElementById("hdr-name").textContent = currentUser.name;
+    document.getElementById("dash-greeting").textContent = currentUser.name;
+    const roleMap = { admin: "АДМИНИСТРАТОР", staff: "СОТРУДНИК", student: "УЧЕНИК" };
+    document.getElementById("hdr-role").textContent = roleMap[currentUser.role] || "УЧЕНИК";
+
+    document.querySelectorAll(".admin-only").forEach(el => {
+      el.classList.toggle("hidden", !canManage());
+    });
+    // Только главный админ видит вкладку управления паролями
+    document.querySelectorAll("[data-tab='users'], #tab-users").forEach(el => {
+      el.classList.toggle("hidden", currentUser.role !== "admin");
+    });
+
+    fillSelects();
+    renderDashboard();
+    renderAwards();
+    renderContests();
+    renderCalls();
+    renderTests();
+    if (currentUser.role === "admin") renderUsers();
+  }
+
+  loadLocal();
+  syncFromCloud();
+  setInterval(syncFromCloud, 8000);
+})();
+</script>
+</body>
+</html>
